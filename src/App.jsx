@@ -65,7 +65,7 @@ const {
 
 /* ------------------------------ Настройка ------------------------------ */
 // Номер версии приложения — виден внизу вкладки «Профиль». По нему легко проверить, что обновление дошло.
-const APP_VERSION = "v40";
+const APP_VERSION = "v42";
 // v39: функция запускается в Сингапуре — там же, где база (ap-southeast-1). По умолчанию Supabase
 // запускает функцию в регионе, ближайшем к пользователю, и каждое из её 5–8 обращений к базе шло через полмира.
 const EDGE_FUNCTION_URL = "https://inswhfcwbybykwdthekg.supabase.co/functions/v1/mini-app-data?forceFunctionRegion=ap-southeast-1";
@@ -4107,7 +4107,7 @@ function ShopTab({ student, shopItems, onRedeem, redeeming, t, lang }) {
 // поменяется: замените OFFER_DOCS и поставьте новую дату в OFFER_VERSION — тогда приложение снова
 // попросит каждого ученика (родителя) прочитать и принять оферту.
 // Согласие сохраняется на сервере (mini-app-data v33): дата и время, версия, язык документа, Telegram.
-const OFFER_VERSION = "2026-12-08";
+const OFFER_VERSION = "2026-12-09"; // 9 декабря: в таблицу тарифов добавлены курсы китайского, немецкого и корейского
 const OFFER_LOCAL_KEY = "gu_offer_ok";
 const OFFER_DOCS = {
   ru: [
@@ -4226,7 +4226,7 @@ const OFFER_DOCS = {
     {"h":"9. Реквизиты"},
     {"r":[["НОУ «Vertex Unity»",1],[" — юридическое лицо, оказывающее образовательные услуги на основании лицензии № X-174234 от 25.02.2026\n",0],["Юридический адрес:",1],[" город Чирчик, улица Умид, дом 26/1\n",0],["ИНН:",1],[" 311 546 460\n",0],["ОКЭД",1],[" (ОКОНХ): 85590\n",0],["Тел.:",1],[" +998 33 200 20 90\n",0],["Директор:",1],[" Хабибуллин Э. М.",0]]},
     {"h":"Приложение 1"},
-    {"tb":[["Тарифы для обучающихся в возрасте до 12 лет"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","32 000","384 000"],["2 раза в неделю","10 ± 2","8","47 500","380 000"],["Индивидуальные занятия","1","12","65 000","780 000"],["Тарифы для обучающихся в возрасте от 12 лет"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","40 000","480 000"],["2 раза в неделю","10 ± 2","8","60 000","480 000"],["Индивидуальные занятия","1","12","85 000","1 020 000"],["Тарифы профессиональных направлений"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","100 000","1 200 000"],["Индивидуальные занятия","10 ± 2","12","300 000","3 600 000"]]},
+    {"tb":[["Тарифы для обучающихся в возрасте до 12 лет"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","32 000","384 000"],["2 раза в неделю","10 ± 2","8","47 500","380 000"],["Индивидуальные занятия","1","12","65 000","780 000"],["Тарифы для обучающихся в возрасте от 12 лет"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","40 000","480 000"],["2 раза в неделю","10 ± 2","8","60 000","480 000"],["Индивидуальные занятия","1","12","85 000","1 020 000"],["Тарифы профессиональных направлений"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","100 000","1 200 000"],["Индивидуальные занятия","10 ± 2","12","300 000","3 600 000"],["Тариф для курсов китайского, немецкого и корейского языков"],["Название тарифа","Количество студентов в группе","Количество занятие","Стоимость одного занятия (UZS)","Стоимость полного месяца обучения (UZS)"],["3 раза в неделю","10 ± 2","12","45 000","540 000"]]},
     {"h":"Приложение 2"},
     {"h":"ПРАВИЛА ОБУЧЕНИЯ НА ОБРАЗОВАТЕЛЬНЫХ КУРСАХ НОУ «Vertex Unity» (Global Up)"},
     {"r":[["1. Определение уровня\n",1],["\n1.1. Для определения уровня знаний Обучающегося Исполнитель вправе провести предварительное тестирование, собеседование или иную проверку знаний.\n\n1.2. По результатам проверки Исполнитель определяет уровень подготовки Обучающегося и распределяет его в соответствующую учебную группу.\n\n ",0],["2. Переход на следующий этап",1],["\n\n2.1. По завершении этапа обучения Исполнитель вправе провести итоговое тестирование, экзамен или иную проверку знаний.\n\n2.2. Переход на следующий этап осуществляется при достижении Обучающимся установленных Исполнителем критериев успеваемости.\n\n2.3. Если Обучающийся не достиг необходимого результата, Исполнитель вправе рекомендовать повторное обучение или дополнительные занятия за отдельную плату согласно действующим тарифам.\n\n2.4. При неявке на экзамен без уважительной причины порядок повторной сдачи определяется Исполнителем.\n\n",0],[" 3. Успеваемость и сертификаты",1],["\n\n3.1. Исполнитель вправе контролировать посещаемость, выполнение домашних заданий и результаты обучения.\n\n3.2. По окончании курса Обучающемуся может быть выдан сертификат Учебного центра при выполнении установленных требований и успешном завершении программы.\n\n3.3. Условия выдачи сертификатов и критерии оценки определяются Исполнителем отдельно для каждого образовательного направления.\n\n3.4. Сертификат Учебного центра не является государственным документом об образовании или международным сертификатом",0]]},
@@ -4350,7 +4350,7 @@ const OFFER_DOCS = {
     {"h":"9. REKVIZITLAR"},
     {"r":[["«Vertex Unity» NNT",1],[" — 25.02.2026-yildagi X-174234-son litsenziya asosida ta’lim xizmatlarini ko‘rsatuvchi yuridik shaxs.\n",0],["Yuridik manzil:",1],[" Chirchiq shahri, Umid ko‘chasi, 26/1-uy\n",0],["STIR:",1],[" 311 546 460\n",0],["IFUT (OKED):",1],[" 85590\n",0],["Tel.:",1],[" +998 33 200 20 90\n",0],["Direktor:",1],[" Xabibullin E. M.",0]]},
     {"h":"1-ILOVA"},
-    {"tb":[["12 yoshgacha bo‘lgan ta’lim oluvchilar uchun tariflar"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","32 000","384 000"],["Haftasiga 2 marta","10 ± 2","8","47 500","380 000"],["Individual mashg‘ulotlar","1","12","65 000","780 000"],["12 yoshdan boshlab ta’lim oluvchilar uchun tariflar"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","40 000","480 000"],["Haftasiga 2 marta","10 ± 2","8","60 000","480 000"],["Individual mashg‘ulotlar","1","12","85 000","1 020 000"],["Kasbiy yo‘nalishlar tariflari"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","100 000","1 200 000"],["Individual mashg‘ulotlar","10 ± 2","12","300 000","3 600 000"]]},
+    {"tb":[["12 yoshgacha bo‘lgan ta’lim oluvchilar uchun tariflar"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","32 000","384 000"],["Haftasiga 2 marta","10 ± 2","8","47 500","380 000"],["Individual mashg‘ulotlar","1","12","65 000","780 000"],["12 yoshdan boshlab ta’lim oluvchilar uchun tariflar"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","40 000","480 000"],["Haftasiga 2 marta","10 ± 2","8","60 000","480 000"],["Individual mashg‘ulotlar","1","12","85 000","1 020 000"],["Kasbiy yo‘nalishlar tariflari"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","100 000","1 200 000"],["Individual mashg‘ulotlar","10 ± 2","12","300 000","3 600 000"],["Xitoy, nemis va koreys tili kurslari uchun tarif"],["Tarif nomi","Guruhdagi o‘quvchilar soni","Mashg‘ulotlar soni","Bitta mashg‘ulot narxi (UZS)","To‘liq oylik ta’lim narxi (UZS)"],["Haftasiga 3 marta","10 ± 2","12","45 000","540 000"]]},
     {"h":"2-ILOVA"},
     {"h":"«Vertex Unity» NNT (Global Up) TA’LIM KURSLARIDA O‘QISH QOIDALARI"},
     {"r":[["1. Darajani aniqlash",1],["\n\n1.1. Ta’lim oluvchining bilim darajasini aniqlash uchun Ijrochi dastlabki test, suhbat yoki bilimni tekshirishning boshqa turini o‘tkazish huquqiga ega.\n\n1.2. Tekshiruv natijalariga ko‘ra Ijrochi Ta’lim oluvchining tayyorgarlik darajasini belgilaydi va uni tegishli o‘quv guruhiga taqsimlaydi.\n\n",0],["2. Keyingi bosqichga o‘tish",1],["\n\n2.1. Ta’lim bosqichi yakunida Ijrochi yakuniy test, imtihon yoki bilimni tekshirishning boshqa turini o‘tkazish huquqiga ega.\n\n2.2. Keyingi bosqichga o‘tish Ta’lim oluvchi Ijrochi tomonidan belgilangan o‘zlashtirish mezonlariga erishgan taqdirda amalga oshiriladi.\n\n2.3. Agar Ta’lim oluvchi zarur natijaga erishmasa, Ijrochi amaldagi tariflarga muvofiq alohida haq evaziga qayta o‘qishni yoki qo‘shimcha mashg‘ulotlarni tavsiya qilish huquqiga ega.\n\n2.4. Uzrli sababsiz imtihonga kelmagan taqdirda, qayta topshirish tartibi Ijrochi tomonidan belgilanadi.\n\n",0],["3. O‘zlashtirish va sertifikatlar",1],["\n\n3.1. Ijrochi davomatni, uy vazifalarining bajarilishini va ta’lim natijalarini nazorat qilish huquqiga ega.\n\n3.2. Kurs yakunida belgilangan talablar bajarilgan va dastur muvaffaqiyatli tugatilgan taqdirda, Ta’lim oluvchiga O‘quv markazi sertifikati berilishi mumkin.\n\n3.3. Sertifikat berish shartlari va baholash mezonlari Ijrochi tomonidan har bir ta’lim yo‘nalishi uchun alohida belgilanadi.\n\n3.4. O‘quv markazi sertifikati davlat ta’lim hujjati yoki xalqaro sertifikat hisoblanmaydi.",0]]},
@@ -4383,27 +4383,38 @@ function fmtOfferDate(iso) {
   return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
 }
 
+// Таблица тарифов. На телефоне широкая таблица не помещается (цены уезжают вправо), поэтому
+// каждая строка показана карточкой: название тарифа, а под ним «заголовок столбца → значение».
+// Все слова и числа — ровно те же, что в таблице документа.
 function OfferTable({ rows }) {
-  const cols = Math.max(...rows.map((r) => r.length));
+  const groups = [];
+  let g = null;
+  for (const r of rows) {
+    if (r.length === 1) { g = { title: r[0], head: null, rows: [] }; groups.push(g); continue; }
+    if (!g) { g = { title: null, head: null, rows: [] }; groups.push(g); }
+    if (!g.head) g.head = r; else g.rows.push(r);
+  }
   return (
-    <div className="my-3 overflow-x-auto rounded-2xl" style={{ border: `1px solid ${LINE}` }} data-offer-table>
-      <table className="w-full text-[11.5px] leading-snug" style={{ minWidth: 540, borderCollapse: "collapse" }}>
-        <tbody>
-          {rows.map((r, i) => {
-            if (r.length === 1) {
-              return <tr key={i}><td colSpan={cols} className="px-3 py-2 font-extrabold text-[12px]" style={{ background: "var(--surface-alt)", borderTop: i ? `1px solid ${LINE}` : "none" }}>{r[0]}</td></tr>;
-            }
-            const head = i > 0 && rows[i - 1].length === 1;
-            return (
-              <tr key={i} style={{ borderTop: `1px solid ${LINE}` }}>
-                {r.map((c, j) => (
-                  <td key={j} className={`px-2.5 py-2 align-top ${head ? "font-semibold" : j === 0 ? "font-semibold" : ""}`} style={{ textAlign: j === 0 ? "left" : "right", color: head ? "var(--ink-2)" : "var(--ink)", whiteSpace: head ? "normal" : "nowrap" }}>{c}</td>
+    <div className="my-3 space-y-3" data-offer-table>
+      {groups.map((gr, gi) => (
+        <div key={gi} className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${LINE}`, background: "var(--surface)" }}>
+          {gr.title && <div className="px-3.5 py-2.5 text-[12.5px] font-extrabold leading-snug" style={{ background: "var(--surface-alt)" }} data-offer-group>{gr.title}</div>}
+          {gr.head && gr.head[0] && <div className="px-3.5 pt-2 text-[10.5px] font-semibold uppercase tracking-wide" style={{ color: "var(--ink-3)" }}>{gr.head[0]}</div>}
+          {gr.rows.map((r, ri) => (
+            <div key={ri} className="px-3.5 py-2.5" style={{ borderTop: ri ? `1px solid ${LINE}` : "none" }} data-offer-row>
+              <div className="text-[13px] font-bold">{r[0]}</div>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-1.5">
+                {r.slice(1).map((v, j) => (
+                  <div key={j} className="min-w-0">
+                    <div className="text-[10.5px] leading-tight" style={{ color: "var(--ink-3)" }}>{(gr.head && gr.head[j + 1]) || ""}</div>
+                    <div className="text-[13px] font-semibold" style={{ color: "var(--ink)" }} data-offer-cell>{v}</div>
+                  </div>
                 ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
@@ -4439,20 +4450,32 @@ function OfferCheck({ checked, onChange, children, testId }) {
   );
 }
 
-// Экран оферты. mode="gate" — при первом входе: закрыть нельзя, только прочитать и принять.
-// mode="view" — из «Профиля»: можно перечитать в любое время на русском или узбекском.
-function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = null, onAccept, onClose }) {
+// Экран оферты.
+//  mode="gate"   — при первом входе: закрыть нельзя. Взрослый (или родитель) отмечает галочки и принимает;
+//                  ребёнок нажимает «Мне нет 18» и отправляет родителю ссылку (parentFlow).
+//  mode="view"   — из «Профиля»: перечитать в любое время; если ещё не принята — те же кнопки.
+//  mode="parent" — страница родителя по ссылке: имя родителя, две галочки, «Принять оферту».
+function OfferSheet({ mode, lang, names = [], childNames = [], accepted = false, acceptedAt = null, onAccept, onClose, parentFlow = null, initialStep = "accept" }) {
   const [docLang, setDocLang] = useState(lang === "uz" ? "uz" : "ru");
   // Весь экран оферты — на языке выбранного документа: переключили на узбекский — и галочки по-узбекски.
   const t = (key, vars) => translate(docLang, key, vars);
   const [readOk, setReadOk] = useState(false);
   const [adultOk, setAdultOk] = useState(false);
+  const [parentName, setParentName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [step, setStep] = useState(parentFlow && initialStep === "parent" ? "parent" : "accept");
+  const [link, setLink] = useState({ state: "idle", url: null }); // idle | making | ready | error
+  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
   const scrollRef = useRef(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
-  const showAccept = mode === "gate" || !accepted;
-  const canAccept = readOk && adultOk && !saving;
+  const isParentPage = mode === "parent";
+  const showAccept = !accepted;
+  const nameOk = !isParentPage || parentName.replace(/\s+/g, " ").trim().length >= 2;
+  const canAccept = readOk && adultOk && nameOk && !saving;
+  const kidNames = (childNames && childNames.length ? childNames : names) || [];
 
   // Пока открыта оферта, страница под ней не прокручивается.
   useEffect(() => {
@@ -4469,6 +4492,18 @@ function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = nul
     try { bb.show(); bb.onClick(back); } catch {}
     return () => { try { bb.offClick(back); bb.hide(); } catch {} };
   }, [mode]);
+  // Перешли к «отправить родителю» — сразу готовим ссылку, чтобы кнопки срабатывали мгновенно
+  // (копирование в буфер на телефоне работает только сразу после нажатия, без ожидания сети).
+  const makeLink = async () => {
+    if (!parentFlow) return;
+    setLink({ state: "making", url: null });
+    let url = null;
+    try { url = await parentFlow.makeLink(docLang); } catch { url = null; }
+    setLink(url ? { state: "ready", url } : { state: "error", url: null });
+  };
+  useEffect(() => {
+    if (step === "parent" && parentFlow && link.state === "idle") makeLink();
+  }, [step]);
 
   const switchLang = (l) => {
     if (l === docLang) return;
@@ -4479,8 +4514,31 @@ function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = nul
   const accept = async () => {
     if (!canAccept) { haptic("warning"); return; }
     setSaving(true);
-    try { await onAccept(docLang); } finally { setSaving(false); }
+    setSaveError("");
+    try {
+      const res = await onAccept(docLang, { parentName: parentName.replace(/\s+/g, " ").trim() });
+      if (res && res.ok === false) { setSaveError(t("offer_save_error")); haptic("warning"); }
+    } catch {
+      setSaveError(t("offer_save_error"));
+    } finally {
+      setSaving(false);
+    }
   };
+  const doShare = () => {
+    if (link.state !== "ready") return;
+    haptic("light");
+    shareOfferLink(link.url, offerShareText(kidNames));
+    setShared(true);
+  };
+  const doCopy = async () => {
+    if (link.state !== "ready") return;
+    const ok = await copyText(link.url);
+    haptic(ok ? "success" : "warning");
+    setCopied(ok);
+    if (ok) setShared(true);
+  };
+
+  const intro = mode === "gate" ? t("offer_intro") : isParentPage ? t("offer_parent_intro", { names: kidNames.join(", ") }) : null;
 
   return (
     <div className="fixed inset-0 z-[300] flex flex-col anim-fade" style={{ background: PAPER, color: INK }} data-offer-sheet={mode} role="dialog" aria-modal="true" aria-label={t("offer_title")}>
@@ -4507,10 +4565,10 @@ function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = nul
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 pt-4 pb-6" style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }} data-offer-scroll>
         <div className="max-w-2xl mx-auto">
-          {mode === "gate" && (
-            <div className="mb-4 p-3.5 rounded-2xl text-[12.5px] leading-snug" style={{ background: "var(--soft-blue-bg)", color: "var(--soft-blue-fg)" }}>
-              <div className="flex items-start gap-2"><Info size={16} className="shrink-0 mt-px" /><span>{t("offer_intro")}</span></div>
-              {names.length > 0 && <div className="mt-1.5 pl-6 font-semibold">{t("offer_for", { names: names.join(", ") })}</div>}
+          {intro && (
+            <div className="mb-4 p-3.5 rounded-2xl text-[12.5px] leading-snug" style={{ background: "var(--soft-blue-bg)", color: "var(--soft-blue-fg)" }} data-offer-intro>
+              <div className="flex items-start gap-2"><Info size={16} className="shrink-0 mt-px" /><span>{intro}</span></div>
+              {mode === "gate" && names.length > 0 && <div className="mt-1.5 pl-6 font-semibold">{t("offer_for", { names: names.join(", ") })}</div>}
             </div>
           )}
           <OfferText blocks={OFFER_DOCS[docLang]} />
@@ -4519,23 +4577,70 @@ function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = nul
 
       <div className="shrink-0 px-4 pt-3" style={{ paddingBottom: "calc(12px + var(--gu-safe-bottom, env(safe-area-inset-bottom, 0px)))", background: "var(--surface)", borderTop: `1px solid ${LINE}`, boxShadow: "0 -6px 18px rgba(0,0,0,0.06)" }}>
         <div className="max-w-2xl mx-auto">
-          {showAccept ? (
-            <>
-              <OfferCheck checked={readOk} onChange={setReadOk} testId="read">{t("offer_check_read")}</OfferCheck>
-              <OfferCheck checked={adultOk} onChange={setAdultOk} testId="adult">{t("offer_check_adult")}</OfferCheck>
-              <p className="text-[11px] leading-snug mt-0.5 pl-[32px]" style={{ color: "var(--ink-3)" }}>{t("offer_adult_hint")}</p>
-              <button onClick={accept} disabled={saving} data-offer-accept aria-disabled={!canAccept} className="w-full mt-3 py-3.5 rounded-2xl text-[15px] font-bold text-white flex items-center justify-center gap-2 transition-opacity" style={{ background: RED, opacity: canAccept ? 1 : 0.45 }}>
-                {saving ? <><Loader2 size={17} className="animate-spin" />{t("offer_saving")}</> : mode === "gate" ? t("offer_accept") : t("offer_accept_short")}
-              </button>
-              {!canAccept && !saving && <p className="text-[11px] text-center mt-1.5" style={{ color: "var(--ink-3)" }}>{t("offer_tick_both")}</p>}
-            </>
-          ) : (
+          {!showAccept ? (
             <>
               <div className="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl" style={{ background: "var(--soft-green-bg)", color: "var(--soft-green-fg)" }} data-offer-accepted>
                 <ShieldCheck size={18} className="shrink-0" />
                 <span className="text-[13px] font-semibold">{acceptedAt && fmtOfferDate(acceptedAt) ? t("offer_accepted_on", { date: fmtOfferDate(acceptedAt) }) : t("offer_accepted")}</span>
               </div>
-              <button onClick={onClose} className="w-full mt-2.5 py-3 rounded-2xl text-[14px] font-bold" style={{ background: "var(--surface-alt)", color: "var(--ink)" }}>{t("close")}</button>
+              {isParentPage
+                ? <p className="text-[12.5px] text-center mt-2.5 leading-snug" style={{ color: "var(--ink-2)" }} data-offer-parent-done>{t("offer_parent_done")}</p>
+                : <button onClick={onClose} className="w-full mt-2.5 py-3 rounded-2xl text-[14px] font-bold" style={{ background: "var(--surface-alt)", color: "var(--ink)" }}>{t("close")}</button>}
+            </>
+          ) : step === "parent" && parentFlow ? (
+            <div data-offer-parent-step>
+              <div className="flex items-start gap-2.5">
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: "var(--soft-blue-bg)", color: "var(--soft-blue-fg)" }}><Users size={17} /></div>
+                <div className="min-w-0">
+                  <div className="text-[14px] font-extrabold leading-tight">{t("offer_parent_title")}</div>
+                  <p className="text-[12px] leading-snug mt-0.5" style={{ color: "var(--ink-2)" }}>{t("offer_parent_text")}</p>
+                </div>
+              </div>
+              {link.state === "error" ? (
+                <div className="mt-3 p-3 rounded-2xl text-[12.5px] leading-snug" style={{ background: "var(--soft-red-bg)", color: "var(--soft-red-fg)" }} data-offer-link-error>
+                  {t("offer_link_error")}
+                  <button onClick={makeLink} className="block mt-2 font-bold underline">{t("offer_retry")}</button>
+                </div>
+              ) : (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button onClick={doShare} disabled={link.state !== "ready"} data-offer-share className="py-3 rounded-2xl text-[13.5px] font-bold text-white flex items-center justify-center gap-1.5 transition-opacity" style={{ background: RED, opacity: link.state === "ready" ? 1 : 0.5 }}>
+                    {link.state === "making" ? <Loader2 size={16} className="animate-spin" /> : <MessageCircle size={16} />}{t("offer_send_tg")}
+                  </button>
+                  <button onClick={doCopy} disabled={link.state !== "ready"} data-offer-copy className="py-3 rounded-2xl text-[13.5px] font-bold flex items-center justify-center gap-1.5 transition-opacity" style={{ background: "var(--surface-alt)", color: "var(--ink)", opacity: link.state === "ready" ? 1 : 0.5 }}>
+                    <Link2 size={16} />{t("offer_copy")}
+                  </button>
+                </div>
+              )}
+              {link.state === "making" && <p className="text-[11px] text-center mt-1.5" style={{ color: "var(--ink-3)" }}>{t("offer_link_making")}</p>}
+              {copied && <p className="text-[11.5px] text-center mt-1.5 font-semibold" style={{ color: "var(--soft-green-fg)" }} data-offer-copied>{t("offer_copied")}</p>}
+              {parentFlow.onContinue && (
+                <button onClick={() => { haptic("light"); parentFlow.onContinue(); }} data-offer-continue className="w-full mt-2.5 py-3 rounded-2xl text-[13.5px] font-bold" style={{ border: `1.5px solid ${shared ? RED : LINE}`, color: shared ? RED : "var(--ink-2)" }}>
+                  {t(parentFlow.continueKey || "offer_continue_later")}
+                </button>
+              )}
+              <button onClick={() => { haptic("light"); setStep("accept"); }} data-offer-back-adult className="w-full mt-1.5 py-2 text-[12px] font-semibold" style={{ color: "var(--ink-3)" }}>{t("offer_back_adult")}</button>
+            </div>
+          ) : (
+            <>
+              {isParentPage && (
+                <label className="block mb-1.5">
+                  <span className="text-[11.5px] font-semibold" style={{ color: "var(--ink-2)" }}>{t("offer_parent_name")}</span>
+                  <input value={parentName} onChange={(e) => setParentName(e.target.value)} maxLength={80} autoComplete="name" placeholder={t("offer_parent_name_ph")} data-offer-parent-name className="mt-1 w-full px-3.5 py-2.5 rounded-xl text-[14px] outline-none" style={{ background: "var(--surface-alt)", color: "var(--ink)", border: `1px solid ${LINE}` }} />
+                </label>
+              )}
+              <OfferCheck checked={readOk} onChange={setReadOk} testId="read">{t("offer_check_read")}</OfferCheck>
+              <OfferCheck checked={adultOk} onChange={setAdultOk} testId="adult">{isParentPage ? t("offer_check_parent", { names: kidNames.join(", ") }) : t("offer_check_adult")}</OfferCheck>
+              {!isParentPage && <p className="text-[11px] leading-snug mt-0.5 pl-[32px]" style={{ color: "var(--ink-3)" }}>{t("offer_adult_hint")}</p>}
+              <button onClick={accept} disabled={saving} data-offer-accept aria-disabled={!canAccept} className="w-full mt-3 py-3.5 rounded-2xl text-[15px] font-bold text-white flex items-center justify-center gap-2 transition-opacity" style={{ background: RED, opacity: canAccept ? 1 : 0.45 }}>
+                {saving ? <><Loader2 size={17} className="animate-spin" />{t("offer_saving")}</> : mode === "gate" ? t("offer_accept") : t("offer_accept_short")}
+              </button>
+              {saveError && <p className="text-[12px] text-center mt-1.5 font-semibold" style={{ color: "var(--soft-red-fg)" }} data-offer-save-error>{saveError}</p>}
+              {!canAccept && !saving && !saveError && <p className="text-[11px] text-center mt-1.5" style={{ color: "var(--ink-3)" }}>{isParentPage ? t("offer_parent_fill") : t("offer_tick_both")}</p>}
+              {parentFlow && (
+                <button onClick={() => { haptic("light"); setStep("parent"); }} data-offer-minor className="w-full mt-2.5 py-3 rounded-2xl text-[13px] font-bold flex items-center justify-center gap-1.5" style={{ border: `1.5px solid ${LINE}`, color: "var(--ink)" }}>
+                  <Users size={15} />{t("offer_minor_btn")}
+                </button>
+              )}
             </>
           )}
         </div>
@@ -4545,6 +4650,12 @@ function OfferSheet({ mode, lang, names = [], accepted = false, acceptedAt = nul
 }
 
 function OfferDocsCard({ t, status, onOpen }) {
+  const line = status.accepted
+    ? (status.at && fmtOfferDate(status.at) ? t("offer_accepted_on", { date: fmtOfferDate(status.at) }) : t("offer_accepted"))
+    : status.waiting
+      ? (status.requestedAt && fmtOfferDate(status.requestedAt) ? t("offer_waiting_parent_on", { date: fmtOfferDate(status.requestedAt) }) : t("offer_waiting_parent"))
+      : t("offer_not_accepted");
+  const color = status.accepted ? "var(--soft-green-fg)" : status.waiting ? "var(--soft-yellow-fg)" : "var(--ink-3)";
   return (
     <Card className="p-4">
       <h3 className="text-[13.5px] font-bold mb-2.5">{t("offer_docs_title")}</h3>
@@ -4552,9 +4663,9 @@ function OfferDocsCard({ t, status, onOpen }) {
         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: RED_L }}><FileText size={17} style={{ color: RED_D }} /></div>
         <div className="flex-1 min-w-0">
           <div className="text-[13px] font-semibold">{t("offer_title")}</div>
-          <div className="text-[11.5px] mt-0.5 flex items-center gap-1" style={{ color: status.accepted ? "var(--soft-green-fg)" : "var(--ink-3)" }}>
-            {status.accepted && <Check size={12} strokeWidth={3} />}
-            {status.accepted ? (status.at && fmtOfferDate(status.at) ? t("offer_accepted_on", { date: fmtOfferDate(status.at) }) : t("offer_accepted")) : t("offer_not_accepted")}
+          <div className="text-[11.5px] mt-0.5 flex items-center gap-1" style={{ color }}>
+            {status.accepted ? <Check size={12} strokeWidth={3} className="shrink-0" /> : status.waiting ? <Clock size={12} className="shrink-0" /> : null}
+            <span>{line}</span>
           </div>
         </div>
         <span className="text-[10.5px] font-bold shrink-0 px-2 py-1 rounded-full" style={{ background: "var(--surface-alt)", color: "var(--ink-2)" }}>RU · UZ</span>
@@ -4562,6 +4673,132 @@ function OfferDocsCard({ t, status, onOpen }) {
       </button>
     </Card>
   );
+}
+
+// Страница родителя: ?offer=<ссылка>. Без Telegram и без входа.
+function OfferParentPage() {
+  const params = useMemo(() => { try { return new URLSearchParams(window.location.search); } catch { return new URLSearchParams(""); } }, []);
+  const token = params.get("offer") || "";
+  const lang = useMemo(() => {
+    const q = params.get("lang");
+    if (q === "uz" || q === "ru") return q;
+    try { return (navigator.language || "").toLowerCase().startsWith("uz") ? "uz" : "ru"; } catch { return "ru"; }
+  }, []);
+  const t = (key, vars) => translate(lang, key, vars);
+  const [st, setSt] = useState({ phase: "loading", children: [] });
+  const load = async () => {
+    setSt({ phase: "loading", children: [] });
+    const res = await offerPublicRequest({ offerLinkInfo: { token } });
+    if (res && res.ok && Array.isArray(res.children)) setSt({ phase: "ready", children: res.children });
+    else if (res && (res.reason === "expired" || res.reason === "bad_link")) setSt({ phase: "bad", children: [] });
+    else setSt({ phase: "error", children: [] });
+  };
+  useEffect(() => { load(); }, []);
+  const kids = st.children || [];
+  const accepted = kids.length > 0 && kids.every((c) => c.offer && c.offer.version === OFFER_VERSION);
+  const acceptedAt = accepted ? kids.map((c) => c.offer.at || "").sort().pop() : null;
+  const onAccept = async (docLang, extra) => {
+    const res = await offerPublicRequest({ offerLinkAccept: { token, version: OFFER_VERSION, lang: docLang, parentName: extra.parentName, isParent: true, clientAt: new Date().toISOString() } });
+    if (res && res.ok && Array.isArray(res.children)) { setSt({ phase: "ready", children: res.children }); haptic("success"); return { ok: true }; }
+    if (res && res.reason === "expired") { setSt({ phase: "bad", children: [] }); return { ok: true }; }
+    return { ok: false };
+  };
+  return (
+    <div className="theme-light min-h-screen" style={{ background: PAPER, color: INK }} data-offer-parent-page>
+      <style>{FONT_IMPORT}</style>
+      <style>{THEME_VARS}</style>
+      {st.phase === "ready" ? (
+        <OfferSheet mode="parent" lang={lang} childNames={kids.map((c) => c.name)} accepted={accepted} acceptedAt={acceptedAt} onAccept={onAccept} />
+      ) : (
+        <div className="min-h-screen flex items-center justify-center px-6">
+          <div className="w-full max-w-sm text-center">
+            <div className="w-14 h-14 rounded-3xl mx-auto flex items-center justify-center" style={{ background: RED_L }}>
+              {st.phase === "loading" ? <Loader2 size={24} className="animate-spin" style={{ color: RED_D }} /> : <FileText size={24} style={{ color: RED_D }} />}
+            </div>
+            <div className="text-[17px] font-extrabold mt-4">{st.phase === "loading" ? t("offer_loading") : st.phase === "bad" ? t("offer_link_bad_title") : t("offer_link_error_title")}</div>
+            {st.phase !== "loading" && <p className="text-[13px] leading-snug mt-2" style={{ color: "var(--ink-2)" }} data-offer-page-msg={st.phase}>{st.phase === "bad" ? t("offer_link_bad_text") : t("offer_link_error")}</p>}
+            {st.phase === "error" && <button onClick={load} className="mt-4 px-5 py-3 rounded-2xl text-[14px] font-bold text-white" style={{ background: RED }}>{t("offer_retry")}</button>}
+            <div className="text-[11px] mt-6" style={{ color: "var(--ink-3)" }}>Global Up</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- Оферта для родителя: если приложением пользуется ребёнок (v42) ----
+// Ребёнок нажимает «Мне нет 18 — отправить оферту родителю»: сервер делает ссылку, ребёнок пересылает её
+// в Telegram или копирует. Родитель открывает ссылку на любом телефоне (приложение и вход не нужны),
+// читает оферту, вписывает своё имя и принимает. Пока родитель не принял, ребёнок пользуется приложением,
+// а оферта напоминает о себе раз в сутки.
+const OFFER_WAIT_KEY = "gu_offer_wait";
+const OFFER_REMIND_MS = 24 * 3600e3;
+function readOfferWait() {
+  try {
+    const v = JSON.parse(localStorage.getItem(OFFER_WAIT_KEY) || "null");
+    if (v && v.version === OFFER_VERSION && Array.isArray(v.ids)) return { at: null, shownAt: 0, ...v };
+  } catch {}
+  return { version: OFFER_VERSION, ids: [], at: null, shownAt: 0 };
+}
+function writeOfferWait(v) { try { localStorage.setItem(OFFER_WAIT_KEY, JSON.stringify(v)); } catch {} }
+// Ребёнок уже отправлял родителю ссылку на текущую версию оферты (с этого телефона или с другого).
+function offerParentAsked(s, wait) {
+  return !!(s && ((wait && wait.ids.includes(s.id)) || (s.offerParent && s.offerParent.version === OFFER_VERSION)));
+}
+function offerParentAskedAt(s, wait) {
+  if (s && s.offerParent && s.offerParent.version === OFFER_VERSION && s.offerParent.requestedAt) return s.offerParent.requestedAt;
+  return (wait && wait.ids.includes(s && s.id) && wait.at) || null;
+}
+function offerParentUrl(token, docLang) {
+  const base = `${window.location.origin}${window.location.pathname}`;
+  return `${base}?offer=${encodeURIComponent(token)}${docLang === "uz" ? "&lang=uz" : ""}`;
+}
+// Сообщение родителю — сразу на двух языках: на каком языке читает родитель, ребёнок может не знать.
+function offerShareText(names) {
+  const who = names && names.length ? ` (${names.join(", ")})` : "";
+  return `Здравствуйте! Учебный центр Global Up просит родителя ученика${who} ознакомиться с публичной офертой и принять её. Это займёт пару минут — откройте ссылку.\n\n`
+    + `Assalomu alaykum! Global Up o‘quv markazi o‘quvchi${who} ota-onasidan ommaviy oferta bilan tanishib, uni qabul qilishni so‘raydi. Bir necha daqiqa vaqt oladi — havolani oching.`;
+}
+function shareOfferLink(url, text) {
+  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  const tg = window.Telegram && window.Telegram.WebApp;
+  try {
+    if (tg && tg.initData && typeof tg.openTelegramLink === "function") { tg.openTelegramLink(shareUrl); return "telegram"; }
+  } catch {}
+  try {
+    if (navigator.share) { navigator.share({ text: `${text}\n${url}` }).catch(() => {}); return "system"; }
+  } catch {}
+  try { window.open(shareUrl, "_blank", "noopener"); } catch {}
+  return "web";
+}
+async function copyText(s) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(s); return true; } } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = s; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
+// Запрос со страницы родителя: без Telegram и без пароля — только ссылка.
+async function offerPublicRequest(payload, timeoutMs = 20000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(EDGE_FUNCTION_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    return await res.json();
+  } catch {
+    return { ok: false, reason: "network" };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /* -------------------------------- Профиль -------------------------------- */
@@ -4955,6 +5192,7 @@ const TRANSLATIONS = {
     server_timeout: "Сервер не ответил вовремя — проверьте интернет-соединение и попробуйте ещё раз.",
     server_unreachable: "Нет связи с сервером: {msg}",
     offer_title: "Публичная оферта", offer_doc_lang: "Язык документа", offer_intro: "Чтобы пользоваться приложением, прочитайте публичную оферту Global Up и подтвердите согласие с её условиями. Язык документа можно выбрать выше. Позже оферта всегда доступна в разделе «Профиль → Документы».", offer_for: "Ученики: {names}", offer_check_read: "Я ознакомился(-ась) с публичной офертой и принимаю её условия", offer_check_adult: "Мне исполнилось 18 лет, или я родитель / законный представитель ученика", offer_adult_hint: "Если ученику нет 18 лет, оферту принимает родитель или законный представитель (п. 2.2 оферты).", offer_accept: "Принять и продолжить", offer_accept_short: "Принять оферту", offer_saving: "Сохраняем…", offer_tick_both: "Отметьте обе галочки, чтобы продолжить", offer_accepted_on: "Оферта принята {date}", offer_accepted: "Оферта принята", offer_not_accepted: "Ещё не принята — нажмите, чтобы прочитать", offer_docs_title: "Документы", offer_thanks: "Спасибо! Согласие с офертой сохранено",
+    offer_minor_btn: "Мне нет 18 — отправить оферту родителю", offer_parent_title: "Отправьте оферту родителю", offer_parent_text: "Родитель откроет ссылку на своём телефоне, прочитает оферту и примет её. Приложение и вход ему не нужны.", offer_send_tg: "В Telegram", offer_copy: "Скопировать", offer_copied: "Ссылка скопирована — отправьте её родителю", offer_link_making: "Готовим ссылку…", offer_link_error: "Не получилось создать ссылку. Проверьте интернет и попробуйте ещё раз.", offer_retry: "Попробовать ещё раз", offer_continue_later: "Продолжить — родитель примет позже", offer_back_adult: "Мне есть 18 или я родитель — принять самому", offer_waiting_parent: "Ждём согласия родителя", offer_waiting_parent_on: "Ждём согласия родителя · ссылка от {date}", offer_parent_intro: "Ваш ребёнок ({names}) учится в Global Up. Прочитайте публичную оферту и примите её как родитель или законный представитель. Язык документа можно выбрать выше.", offer_parent_name: "Ваши фамилия и имя", offer_parent_name_ph: "Например: Каримова Дилноза", offer_check_parent: "Я родитель / законный представитель ученика ({names})", offer_parent_fill: "Впишите фамилию и имя и отметьте обе галочки", offer_parent_done: "Спасибо! Ребёнок увидит это в приложении Global Up. Страницу можно закрыть.", offer_save_error: "Не получилось сохранить. Проверьте интернет и попробуйте ещё раз.", offer_loading: "Открываем оферту…", offer_link_bad_title: "Ссылка устарела", offer_link_bad_text: "Попросите ребёнка отправить новую ссылку из приложения Global Up: «Профиль» → «Документы» → «Публичная оферта».", offer_link_error_title: "Нет связи",
     faq_title: "Вопросы и ответы",
     faq_q1: "Как начисляются GlobalCoins?",
     faq_a1: "Учитель начисляет монеты за оценки и активность на занятии, за хорошую посещаемость без пропусков, за успехи и достижения, а также 200 монет за каждого приведённого друга, который начал заниматься — подробнее смотрите на главном экране рядом с балансом монет (значок «i»).",
@@ -5097,6 +5335,7 @@ const TRANSLATIONS = {
     server_timeout: "The server did not respond in time — check your connection and try again.",
     server_unreachable: "No connection to server: {msg}",
     offer_title: "Public offer", offer_doc_lang: "Document language", offer_intro: "To use the app, please read the Global Up public offer and confirm that you accept its terms. You can choose the document language above. The offer is always available later in Profile → Documents.", offer_for: "Students: {names}", offer_check_read: "I have read the public offer and accept its terms", offer_check_adult: "I am 18 or older, or I am the student's parent / legal guardian", offer_adult_hint: "If the student is under 18, the offer is accepted by a parent or legal guardian (clause 2.2 of the offer).", offer_accept: "Accept and continue", offer_accept_short: "Accept the offer", offer_saving: "Saving…", offer_tick_both: "Tick both boxes to continue", offer_accepted_on: "Offer accepted on {date}", offer_accepted: "Offer accepted", offer_not_accepted: "Not accepted yet — tap to read", offer_docs_title: "Documents", offer_thanks: "Thank you! Your acceptance has been saved",
+    offer_minor_btn: "I'm under 18 — send the offer to my parent", offer_parent_title: "Send the offer to your parent", offer_parent_text: "Your parent opens the link on their phone, reads the offer and accepts it. No app or login needed.", offer_send_tg: "Telegram", offer_copy: "Copy link", offer_copied: "Link copied — send it to your parent", offer_link_making: "Preparing the link…", offer_link_error: "Couldn't create the link. Check your connection and try again.", offer_retry: "Try again", offer_continue_later: "Continue — my parent will accept later", offer_back_adult: "I'm 18+ or a parent — accept myself", offer_waiting_parent: "Waiting for parent's acceptance", offer_waiting_parent_on: "Waiting for parent · link from {date}", offer_parent_intro: "Your child ({names}) studies at Global Up. Please read the public offer and accept it as a parent or legal guardian. You can choose the document language above.", offer_parent_name: "Your full name", offer_parent_name_ph: "e.g. Dilnoza Karimova", offer_check_parent: "I am the parent / legal guardian of the student ({names})", offer_parent_fill: "Enter your name and tick both boxes", offer_parent_done: "Thank you! Your child will see this in the Global Up app. You can close this page.", offer_save_error: "Couldn't save. Check your connection and try again.", offer_loading: "Opening the offer…", offer_link_bad_title: "This link has expired", offer_link_bad_text: "Ask your child to send a new link from the Global Up app: Profile → Documents → Public offer.", offer_link_error_title: "No connection",
     faq_title: "Questions & answers",
     faq_q1: "How are GlobalCoins awarded?",
     faq_a1: "The teacher awards coins for grades and activity in class, for good attendance without misses, for achievements, and 200 coins for every friend you refer who starts studying — see details on the home screen next to the coins balance (the «i» icon).",
@@ -5239,6 +5478,7 @@ const TRANSLATIONS = {
     server_timeout: "Server javob bermadi — internetni tekshirib, qayta urinib ko'ring.",
     server_unreachable: "Server bilan aloqa yo'q: {msg}",
     offer_title: "Ommaviy oferta", offer_doc_lang: "Hujjat tili", offer_intro: "Ilovadan foydalanish uchun Global Up ommaviy ofertasini o‘qib chiqing va uning shartlariga roziligingizni tasdiqlang. Hujjat tilini yuqorida tanlashingiz mumkin. Keyinchalik oferta doimo «Profil → Hujjatlar» bo‘limida mavjud.", offer_for: "O‘quvchilar: {names}", offer_check_read: "Ommaviy oferta bilan tanishib chiqdim va uning shartlarini qabul qilaman", offer_check_adult: "Menga 18 yosh to‘lgan yoki men o‘quvchining ota-onasi / qonuniy vakiliman", offer_adult_hint: "Agar o‘quvchi 18 yoshga to‘lmagan bo‘lsa, ofertani ota-onasi yoki qonuniy vakili qabul qiladi (ofertaning 2.2-bandi).", offer_accept: "Qabul qilish va davom etish", offer_accept_short: "Ofertani qabul qilish", offer_saving: "Saqlanmoqda…", offer_tick_both: "Davom etish uchun ikkala belgini qo‘ying", offer_accepted_on: "Oferta qabul qilingan: {date}", offer_accepted: "Oferta qabul qilingan", offer_not_accepted: "Hali qabul qilinmagan — o‘qish uchun bosing", offer_docs_title: "Hujjatlar", offer_thanks: "Rahmat! Ofertaga roziligingiz saqlandi",
+    offer_minor_btn: "18 yoshga to‘lmaganman — ofertani ota-onamga yuborish", offer_parent_title: "Ofertani ota-onangizga yuboring", offer_parent_text: "Ota-onangiz havolani o‘z telefonida ochadi, ofertani o‘qiydi va qabul qiladi. Ilova ham, kirish ham kerak emas.", offer_send_tg: "Telegram’da", offer_copy: "Nusxalash", offer_copied: "Havola nusxalandi — uni ota-onangizga yuboring", offer_link_making: "Havola tayyorlanmoqda…", offer_link_error: "Havola yaratilmadi. Internetni tekshirib, qayta urinib ko‘ring.", offer_retry: "Qayta urinish", offer_continue_later: "Davom etish — ota-onam keyinroq qabul qiladi", offer_back_adult: "Menga 18 yosh to‘lgan yoki men ota-onaman — o‘zim qabul qilaman", offer_waiting_parent: "Ota-ona roziligi kutilmoqda", offer_waiting_parent_on: "Ota-ona roziligi kutilmoqda · havola {date}", offer_parent_intro: "Farzandingiz ({names}) Global Up’da o‘qiydi. Ommaviy ofertani o‘qib chiqing va uni ota-ona yoki qonuniy vakil sifatida qabul qiling. Hujjat tilini yuqorida tanlashingiz mumkin.", offer_parent_name: "Familiyangiz va ismingiz", offer_parent_name_ph: "Masalan: Karimova Dilnoza", offer_check_parent: "Men o‘quvchining ota-onasi / qonuniy vakiliman ({names})", offer_parent_fill: "Familiya va ismingizni yozing hamda ikkala belgini qo‘ying", offer_parent_done: "Rahmat! Farzandingiz buni Global Up ilovasida ko‘radi. Sahifani yopishingiz mumkin.", offer_save_error: "Saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.", offer_loading: "Oferta ochilmoqda…", offer_link_bad_title: "Havola eskirgan", offer_link_bad_text: "Farzandingizdan Global Up ilovasidan yangi havola yuborishini so‘rang: «Profil» → «Hujjatlar» → «Ommaviy oferta».", offer_link_error_title: "Aloqa yo‘q",
     faq_title: "Savol-javoblar",
     faq_q1: "GlobalCoins qanday beriladi?",
     faq_a1: "O'qituvchi darsdagi baho va faollik uchun, qoldirilmagan davomat uchun, yutuqlar uchun, shuningdek taklif qilgan har bir do'stingiz o'qishni boshlasa 200 coin beradi — batafsil bosh ekranda coin balansi yonidagi «i» belgisida.",
@@ -5548,6 +5788,9 @@ function ExamKiosk() {
 // Приложение ученика. С «?exam» в адресе — компьютерный класс (только тесты, вход по логину и паролю).
 export default function ParentApp() {
   const exam = useMemo(() => isExamMode(), []);
+  // Ссылка на оферту для родителя (?offer=…) — отдельная страница, без Telegram и без входа.
+  const offerPage = useMemo(() => { try { return new URLSearchParams(window.location.search).has("offer"); } catch { return false; } }, []);
+  if (offerPage) return <OfferParentPage />;
   return exam ? <ExamKiosk /> : <StudentApp />;
 }
 
@@ -5576,6 +5819,9 @@ function StudentApp() {
   const [offerLocal, setOfferLocal] = useState(readOfferLocal);
   const [offerView, setOfferView] = useState(false);
   const offerSyncRef = useRef(false);
+  // Ребёнок отправил ссылку родителю: оферта не мешает пользоваться приложением, но напоминает раз в сутки.
+  const [offerWait, setOfferWait] = useState(readOfferWait);
+  const [offerGateOpen, setOfferGateOpen] = useState(false);
 
   // Язык и тема — выбор запоминается на этом устройстве
   const [lang, setLang] = useState(() => { try { return localStorage.getItem("gu_lang") || "ru"; } catch { return "ru"; } });
@@ -5990,6 +6236,48 @@ function StudentApp() {
   // ---- Публичная оферта ----
   // Ученики (или родитель за нескольких детей), которые ещё не приняли текущую версию оферты.
   const offerPending = phase === "ready" ? students.filter((s) => !offerAccepted(s, offerLocal)) : [];
+  // Из них — кому ссылку родителю ещё не отправляли: для них экран оферты обязателен.
+  const offerNeedsAnswer = offerPending.filter((s) => !offerParentAsked(s, offerWait));
+  // Ссылку уже отправили, а родитель ещё не принял — напоминаем не чаще раза в сутки.
+  const offerRemindDue = offerPending.length > 0 && offerNeedsAnswer.length === 0 && Date.now() - (offerWait.shownAt || 0) > OFFER_REMIND_MS;
+  const offerGate = offerPending.length > 0 && (offerNeedsAnswer.length > 0 || offerRemindDue || offerGateOpen);
+  // Экран открылся — держим его открытым, пока ребёнок сам не нажмёт «Продолжить» (иначе он закрылся бы
+  // посреди отправки ссылки, как только сервер отметит «отправлено родителю»).
+  useEffect(() => { if (offerGate && !offerGateOpen) setOfferGateOpen(true); }, [offerGate]);
+  const handleMakeParentLink = async (docLang) => {
+    const ids = students.filter((s) => !offerAccepted(s, offerLocal)).map((s) => s.id);
+    if (!ids.length) return null;
+    pendingMutationsRef.current++;
+    try {
+      const res = await miniAppRequest(initData, phone.trim() || null, password.trim() || null, {
+        offerParentLink: { studentIds: ids, version: OFFER_VERSION },
+      }, 15000);
+      if (res && res.offerLink && res.offerLink.token) {
+        if (Array.isArray(res.students)) { applyStudents(res.students); lastMutationAppliedRef.current++; }
+        const next = { ...readOfferWait(), version: OFFER_VERSION };
+        next.ids = [...new Set([...next.ids, ...ids])];
+        next.at = next.at || new Date().toISOString();
+        writeOfferWait(next);
+        setOfferWait(next);
+        return offerParentUrl(res.offerLink.token, docLang);
+      }
+      return null;
+    } catch {
+      return null;
+    } finally {
+      pendingMutationsRef.current--;
+    }
+  };
+  const handleOfferContinue = () => {
+    const ids = students.filter((s) => !offerAccepted(s, offerLocal)).map((s) => s.id);
+    const next = { ...readOfferWait(), version: OFFER_VERSION };
+    next.ids = [...new Set([...next.ids, ...ids])];
+    next.at = next.at || new Date().toISOString();
+    next.shownAt = Date.now();
+    writeOfferWait(next);
+    setOfferWait(next);
+    setOfferGateOpen(false);
+  };
   const sendOfferAcceptance = async (ids, docLang, clientAt) => {
     pendingMutationsRef.current++;
     try {
@@ -6019,6 +6307,7 @@ function StudentApp() {
     setOfferLocal(next);
     if (!saved) offerSyncRef.current = false;
     setOfferView(false);
+    setOfferGateOpen(false);
     haptic("success");
     setToast(t("offer_thanks"));
     setTimeout(() => setToast(""), 3000);
@@ -6090,10 +6379,15 @@ function StudentApp() {
       {coinGain && <ConfettiOverlay amount={coinGain.amount} grade={coinGain.grade} onDone={() => setCoinGain(null)} t={t} />}
 
       {/* Публичная оферта: при первом входе — обязательно принять; из «Профиля» — перечитать. */}
-      {offerPending.length > 0 ? (
-        <OfferSheet key="offer-gate" mode="gate" lang={lang} names={students.length > 1 ? offerPending.map((s) => s.name) : []} onAccept={handleAcceptOffer} />
+      {offerGate ? (
+        <OfferSheet key="offer-gate" mode="gate" lang={lang} names={students.length > 1 ? offerPending.map((s) => s.name) : []} childNames={offerPending.map((s) => s.name)} onAccept={handleAcceptOffer}
+          initialStep={offerNeedsAnswer.length > 0 ? "accept" : "parent"}
+          parentFlow={{ makeLink: handleMakeParentLink, onContinue: handleOfferContinue, continueKey: "offer_continue_later" }} />
       ) : offerView ? (
-        <OfferSheet key="offer-view" mode="view" lang={lang} accepted={!!student && offerAccepted(student, offerLocal)} acceptedAt={student ? offerAcceptedAt(student, offerLocal) : null} onAccept={handleAcceptOffer} onClose={() => setOfferView(false)} />
+        <OfferSheet key="offer-view" mode="view" lang={lang} accepted={!!student && offerAccepted(student, offerLocal)} acceptedAt={student ? offerAcceptedAt(student, offerLocal) : null} onAccept={handleAcceptOffer} onClose={() => setOfferView(false)}
+          childNames={offerPending.map((s) => s.name)}
+          initialStep={student && offerParentAsked(student, offerWait) ? "parent" : "accept"}
+          parentFlow={offerPending.length ? { makeLink: handleMakeParentLink, onContinue: () => setOfferView(false), continueKey: "close" } : null} />
       ) : null}
 
       {pullDistance > 0 && (
@@ -6189,7 +6483,7 @@ function StudentApp() {
           {tab === "schedule" && <ScheduleTab student={student} t={t} lang={lang} />}
           {tab === "rating" && <RatingTab student={student} t={t} />}
           {tab === "shop" && <ShopTab student={student} shopItems={shopItems} onRedeem={handleRedeem} redeeming={redeeming} t={t} lang={lang} />}
-          {tab === "profile" && <ProfileTab student={student} onLogout={handleLogout} t={t} lang={lang} changeLang={changeLang} theme={theme} changeTheme={changeTheme} onUpdateAvatar={handleUpdateAvatar} offerStatus={{ accepted: offerAccepted(student, offerLocal), at: offerAcceptedAt(student, offerLocal) }} onOpenOffer={() => setOfferView(true)} />}
+          {tab === "profile" && <ProfileTab student={student} onLogout={handleLogout} t={t} lang={lang} changeLang={changeLang} theme={theme} changeTheme={changeTheme} onUpdateAvatar={handleUpdateAvatar} offerStatus={{ accepted: offerAccepted(student, offerLocal), at: offerAcceptedAt(student, offerLocal), waiting: !offerAccepted(student, offerLocal) && offerParentAsked(student, offerWait), requestedAt: offerParentAskedAt(student, offerWait) }} onOpenOffer={() => setOfferView(true)} />}
         </div>
       )}
 
